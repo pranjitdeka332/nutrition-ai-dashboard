@@ -15,7 +15,7 @@ export function getSiteUrl(): string {
     url = `https://${url}`;
   }
 
-  return url.endsWith("/") ? url : `${url}/`;
+  return url.replace(/\/$/, "");
 }
 
 export function getAuthCallbackUrl(): string {
