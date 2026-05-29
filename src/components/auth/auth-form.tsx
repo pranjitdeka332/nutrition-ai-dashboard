@@ -4,12 +4,13 @@ import { useActionState } from "react";
 
 import { Button } from "@/components/ui/button";
 
-type AuthActionState = { error?: string };
+type AuthActionState = { error?: string; success?: string };
 
 type AuthFormProps = {
   mode: "sign-in" | "sign-up";
   title: string;
   subtitle: string;
+  bannerError?: string;
   action: (
     state: AuthActionState | void,
     formData: FormData,
@@ -18,7 +19,7 @@ type AuthFormProps = {
 
 const initialState: AuthActionState = {};
 
-export function AuthForm({ mode, title, subtitle, action }: AuthFormProps) {
+export function AuthForm({ mode, title, subtitle, bannerError, action }: AuthFormProps) {
   const [state, formAction, isPending] = useActionState(action, initialState);
 
   return (
@@ -51,9 +52,21 @@ export function AuthForm({ mode, title, subtitle, action }: AuthFormProps) {
         />
       </label>
 
+      {bannerError ? (
+        <p className="rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+          {bannerError}
+        </p>
+      ) : null}
+
       {state?.error ? (
         <p className="rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
           {state.error}
+        </p>
+      ) : null}
+
+      {state?.success ? (
+        <p className="rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300">
+          {state.success}
         </p>
       ) : null}
 
