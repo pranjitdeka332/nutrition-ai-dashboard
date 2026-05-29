@@ -9,8 +9,7 @@ import type { Database } from "@/types/supabase";
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/";
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  const safeNext = "/";
 
   if (!code) {
     const loginUrl = buildRedirectUrl(request, "/login");
